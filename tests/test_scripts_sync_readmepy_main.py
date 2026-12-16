@@ -18,9 +18,10 @@ class MainTest(unittest.TestCase):
         with (
             mock.patch.object(sys, "argv", ["sync_readme.py", *argv]),
             mock.patch.object(sync_readme, "sync", return_value=ok) as sync_mock,
+            redirect_stdout(stdout),
+            redirect_stderr(stderr),
         ):
-            with redirect_stdout(stdout), redirect_stderr(stderr):
-                code = sync_readme.main()
+            code = sync_readme.main()
         self.assertEqual(sync_mock.call_args.kwargs["check"], "--check" in argv)
         return code, stdout.getvalue(), stderr.getvalue()
 

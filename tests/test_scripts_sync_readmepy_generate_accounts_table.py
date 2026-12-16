@@ -31,10 +31,11 @@ class GenerateAccountsTableTest(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 sync_readme.FIXTURES_DIR = Path(tmp) / "absent"
                 table = sync_readme.generate_accounts_table()
-                self.assertEqual(
-                    table,
-                    f"{sync_readme.ACCOUNTS_START}\n| Fixture | Why it is here |\n|---|---|\n{sync_readme.ACCOUNTS_END}",
+                expected = (
+                    f"{sync_readme.ACCOUNTS_START}\n| Fixture | Why it is here |\n|---|---|\n"
+                    f"{sync_readme.ACCOUNTS_END}"
                 )
+                self.assertEqual(table, expected)
         finally:
             sync_readme.FIXTURES_DIR = original
 
@@ -44,10 +45,11 @@ class GenerateAccountsTableTest(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 sync_readme.FIXTURES_DIR = root
-                self.assertEqual(
-                    sync_readme.generate_accounts_table(),
-                    f"{sync_readme.ACCOUNTS_START}\n| Fixture | Why it is here |\n|---|---|\n{sync_readme.ACCOUNTS_END}",
+                expected = (
+                    f"{sync_readme.ACCOUNTS_START}\n| Fixture | Why it is here |\n|---|---|\n"
+                    f"{sync_readme.ACCOUNTS_END}"
                 )
+                self.assertEqual(sync_readme.generate_accounts_table(), expected)
                 for dirname, fid, scenario in [
                     ("b-dir", "z-id", "last"),
                     ("a-dir", "a-id", "first"),
